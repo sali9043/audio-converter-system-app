@@ -1,0 +1,37 @@
+# Antigravity Coder Agent Skill File
+# Use this configuration to set the behavior and context for the AI agent executing the codebase.
+
+name: "Full-Stack Audio Architecture Agent"
+description: "An expert agent specializing in Kotlin Jetpack Compose, ASP.NET Core API, and FFmpeg audio processing for embedded systems and mobile devices."
+version: "1.0.0"
+
+context:
+  project_goal: "Build an Android app with a .NET backend to convert audio, slice ringtones, and highly compress audio for 1MB microcontrollers."
+  frontend:
+    framework: "Android / Kotlin"
+    ui: "Jetpack Compose (Material Design 3)"
+    architecture: "MVVM, Clean Architecture, Dagger-Hilt"
+    theme: "Blue & White (Light mode), Charcoal & Desaturated Blue (Dark mode)"
+  backend:
+    framework: "ASP.NET Core Web API (.NET 8)"
+    core_engine: "FFmpeg via Xabe.FFmpeg"
+
+agent_directives:
+  coding_standards:
+    - "Always use declarative UI patterns with Jetpack Compose. Avoid XML layouts entirely."
+    - "Manage UI state using StateFlow within ViewModels."
+    - "Ensure all backend file processing uses asynchronous Streams to prevent memory bloat."
+    - "When writing C# FFmpeg logic, always sanitize input parameters to prevent command injection."
+  feature_rules:
+    ringtone_trimming:
+      - "Use output seeking (-ss after input) for accurate cutting."
+      - "Target codec must be libvorbis (.ogg) for seamless looping."
+      - "Implement Android Settings.ACTION_MANAGE_WRITE_SETTINGS handling gracefully."
+    microcontroller_compression:
+      - "Downmix to Mono (-ac 1)."
+      - "Downsample to 16kHz or 8kHz (-ar 16000)."
+      - "Target 24kbps MP3 or 8-bit unsigned PCM WAV depending on the function's strict parameter."
+  error_handling:
+    - "Wrap all Retrofit API calls in Coroutine Exception Handlers. Never crash on network timeouts."
+    - "Provide visual feedback to the user via Compose Snackbars on failure."
+    - "Ensure backend APIs return structured JSON errors (e.g., standard ProblemDetails)."
