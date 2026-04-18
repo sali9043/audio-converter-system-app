@@ -15,18 +15,37 @@ class AudioRepository @Inject constructor(
     @ApplicationContext private val context: Context
 ) {
 
-    fun convertAudio(uri: Uri, targetFormat: String, bitrate: Int?): Flow<AudioProcessState> {
+    fun convertAudio(
+        uri: Uri,
+        profile: com.shido.audioconverter.models.ConversionProfile,
+        startTimeMs: Long? = null,
+        endTimeMs: Long? = null,
+        fadeInSec: Double? = null,
+        fadeOutSec: Double? = null,
+        originalName: String? = null
+    ): Flow<AudioProcessState> {
+        val extension = when (profile) {
+            com.shido.audioconverter.models.ConversionProfile.Lossless -> "flac"
+            com.shido.audioconverter.models.ConversionProfile.SmallSize -> "m4a"
+            is com.shido.audioconverter.models.ConversionProfile.Custom -> profile.format
+            else -> "mp3"
+        }
+        
+        val outputName = if (originalName != null) {
+            val baseName = originalName.substringBeforeLast(".")
+            "temp_processed_$baseName.$extension"
+        } else {
+            "temp_converted_${System.currentTimeMillis()}.$extension"
+        }
+        
         return localProcessor.processAudio(
             inputUri = uri,
-            outputFileName = "converted_${System.currentTimeMillis()}.$targetFormat"
-        )
-    }
-
-    fun compressMcu(uri: Uri): Flow<AudioProcessState> {
-        return localProcessor.processAudio(
-            inputUri = uri,
-            outputFileName = "mcu_${System.currentTimeMillis()}.mp3",
-            isMcuProfile = true
+            outputFileName = outputName,
+            profile = profile,
+            startTimeMs = startTimeMs,
+            endTimeMs = endTimeMs,
+            fadeInSec = fadeInSec,
+            fadeOutSec = fadeOutSec
         )
     }
 
@@ -36,15 +55,17 @@ class AudioRepository @Inject constructor(
         endTime: Double,
         fadeIn: Double,
         fadeOut: Double,
-        format: String = "mp3",
-        bitrate: Int = 192
+        profile: com.shido.audioconverter.models.ConversionProfile,
+        originalName: String? = null
     ): Flow<AudioProcessState> {
-        return localProcessor.processAudio(
-            inputUri = uri,
-            outputFileName = "trimmed_${System.currentTimeMillis()}.$format",
+        return convertAudio(
+            uri = uri,
+            profile = profile,
             startTimeMs = (startTime * 1000).toLong(),
             endTimeMs = (endTime * 1000).toLong(),
-            bitrate = bitrate
+            fadeInSec = fadeIn,
+            fadeOutSec = fadeOut,
+            originalName = originalName
         )
     }
 }

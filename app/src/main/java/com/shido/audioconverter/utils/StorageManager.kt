@@ -6,6 +6,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.Environment
 import android.provider.MediaStore
+import androidx.documentfile.provider.DocumentFile
 import java.io.File
 import java.io.InputStream
 
@@ -50,7 +51,7 @@ class StorageManager(private val context: Context) {
      */
     fun saveToSelectedFolder(tempUri: Uri, fileName: String, folderUri: Uri): Uri? {
         try {
-            val rootFolder = androidx.documentfile.provider.DocumentFile.fromTreeUri(context, folderUri) ?: return null
+            val rootFolder = DocumentFile.fromTreeUri(context, folderUri) ?: return null
             val newFile = rootFolder.createFile(getMimeTypeFromFileName(fileName), fileName) ?: return null
             
             context.contentResolver.openOutputStream(newFile.uri)?.use { output ->

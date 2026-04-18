@@ -7,27 +7,30 @@ plugins {
 }
 
 android {
+    signingConfigs {
+        create("Release") {
+            storeFile = file("D:\\jsyswebsite\\key\\shido")
+            storePassword = "hack1god"
+            keyAlias = "shido"
+            keyPassword = "hack1god"
+        }
+    }
     namespace = "com.shido.audioconverter"
-    compileSdk = 36
+    compileSdk = 35
 
     defaultConfig {
         applicationId = "com.shido.audioconverter"
         minSdk = 24
-        targetSdk = 36
+        targetSdk = 35
         versionCode = 1
         versionName = "1.0"
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        
         ndk {
             abiFilters.add("armeabi-v7a")
             abiFilters.add("arm64-v8a")
-            abiFilters.add("x86")
-            abiFilters.add("x86_64")
         }
-    }
-
-    buildFeatures {
-        compose = true
     }
 
     compileOptions {

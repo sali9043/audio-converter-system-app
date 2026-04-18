@@ -11,6 +11,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -35,9 +36,54 @@ fun ProcessingScreen(
         ) {
             when (uiState) {
                 is AudioProcessState.Loading -> {
-                    CircularProgressIndicator()
-                    Spacer(modifier = Modifier.height(16.dp))
-                    Text("Processing Audio...", style = MaterialTheme.typography.bodyLarge)
+                    CircularProgressIndicator(modifier = Modifier.size(64.dp))
+                    Spacer(modifier = Modifier.height(24.dp))
+                    Text("Initializing...", style = MaterialTheme.typography.titleMedium)
+                }
+                is AudioProcessState.Progress -> {
+                    val state = uiState as AudioProcessState.Progress
+                    val progress = state.progress.coerceIn(0, 100)
+                    val elapsedSec = state.elapsedTimeMs / 1000
+                    
+                    Text(
+                        text = "Processing Audio",
+                        style = MaterialTheme.typography.headlineSmall
+                    )
+                    
+                    Spacer(modifier = Modifier.height(24.dp))
+                    Text(
+                        text = "Please be patient...",
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.outline
+                    )
+                    
+                    Spacer(modifier = Modifier.height(48.dp))
+
+                    // Circular Animation in center
+                    Box(
+                        modifier = Modifier.size(120.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.fillMaxSize(),
+                            strokeWidth = 8.dp,
+                            strokeCap = StrokeCap.Round,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                    }
+                    
+                    Spacer(modifier = Modifier.height(48.dp))
+                    
+                    // Stats with no background (transparent)
+                    Row(
+                        modifier = Modifier.fillMaxWidth(0.8f),
+                        horizontalArrangement = Arrangement.Center
+                    ) {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Text("Elapsed Time", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.outline)
+                            Text("${elapsedSec}s", style = MaterialTheme.typography.displayMedium)
+                        }
+                    }
                 }
                 is AudioProcessState.Success -> {
                     val successState = uiState as AudioProcessState.Success
